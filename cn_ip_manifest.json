@@ -7,65 +7,65 @@
           "entries": 1000,
           "part": 1,
           "path": "cn_ip_part_01.json",
-          "sha512": "e3c26132052797da665feb093f7a4d036a0156d5fbe9f6b225296970ab1db9bfa00eb83359e55deb2a4e811c5d8f2909a736b96bb228d48d5793fed233af4d86"
+          "sha512": "aeaca951c70363b993a1e236738fe2d25914756c799c9a615aebedb4fe88b35229dbd5f61370160241d468b8fa509fb2dff1d43baf4848a432fe48c1f618e5eb"
         },
         {
-          "bytes": 17886,
+          "bytes": 17888,
           "entries": 1000,
           "part": 2,
           "path": "cn_ip_part_02.json",
-          "sha512": "6eb03c1d67839dfbe5869d20d2bcd1b39fa3e5e614d168bb1892c0f31349fa7432b481cfcba88b22f0e91dd1cd17f9d4e6ab29beb60b00b8f816f8a69a6890ab"
+          "sha512": "521fcf3f8a385e12e4d55881377cdc846bbe3c42cc90eb79806d1e04627f9d60379b314ed50a76b9b55dbe2853919d26132e55ab67746e870021131a712111b0"
         },
         {
-          "bytes": 17712,
+          "bytes": 17710,
           "entries": 1000,
           "part": 3,
           "path": "cn_ip_part_03.json",
-          "sha512": "6371d93fba473812a523e471cd0681f4cf049a10c25b4471ba36d26d24051a44f09c2bac6b11f82c599abd505a57f694d236f7560ae24398c97c29efaa8fa97c"
+          "sha512": "f872a2088bf1bed4b68731a01482dd84501600e75038558f9f2d43d2cda01a2489771aab5daafb1b2a6a8895f84bfabfa64178b3e92ea6b49816a5d47fc98f3c"
         },
         {
           "bytes": 17897,
           "entries": 1000,
           "part": 4,
           "path": "cn_ip_part_04.json",
-          "sha512": "e67f4ab759a4a5d2f7fac158fdb76fcd0ab02d4384678d051764bf02e7f112bd4bc4a624c3047ee7e9c1bdd961d11239497490bf0632e1befb3562397de88039"
+          "sha512": "7d6f90e5e5c1437aa68f742dea153cf37710cfef357dd6e3ca8a638fe4c460de37e38dc1022ad7d214255e5133c097430cc029f9fc1c104826691259f044b5ff"
         },
         {
-          "bytes": 6196,
-          "entries": 341,
+          "bytes": 6232,
+          "entries": 343,
           "part": 5,
           "path": "cn_ip_part_05.json",
-          "sha512": "5d495b6d6c3d7b2b47d01c0fca13bed292763970f1dba2031cf1cc0d9efe93f57ff04d464e0ff22f63bc38530fd05da5bb1d7073654954e1042a288cad109c36"
+          "sha512": "21f29b51c62cb69a314aa46e8f2768ce173173a38471025b63dd434aeef934b3564933c61527e2040fcba42f127be6346b382990e0c4cb6a62eed8c29704e37d"
         }
       ],
       "format": "json",
       "maximum_bytes_per_shard": 60000,
       "maximum_entries_per_shard": 1000,
       "parts": 5,
-      "total_entries": 4341
+      "total_entries": 4343
     },
     "routeros_rsc": {
-      "bytes": 449827,
+      "bytes": 450035,
       "path": "all_cn_cidr_stage.rsc",
-      "sha256": "4028bfa23f9eba15accb750c95d623feddf717b82d7d065cf109af83a405aaa9",
+      "sha256": "d849e5c80da7559b65b94f38d1c18a1adc1e1528c1cc7e34dfaee5554707a150",
       "target_list": "CN_IP_STAGE"
     }
   },
   "baseline": {
-    "count": 4343,
-    "count_change_percent": 0.046051,
-    "coverage_change_percent": 0.000448,
-    "ipv4_address_coverage": 285810432
+    "count": 4341,
+    "count_change_percent": 0.046072,
+    "coverage_change_percent": 0.000179,
+    "ipv4_address_coverage": 285809152
   },
   "crosscheck": {
     "comparison": {
-      "crosscheck_not_in_primary_ipv4_addresses": 60485376,
-      "crosscheck_not_in_primary_percent": 17.494286,
-      "intersection_ipv4_addresses": 285258240,
-      "jaccard_percent": 82.374458,
-      "primary_not_in_crosscheck_ipv4_addresses": 550912,
-      "primary_not_in_crosscheck_percent": 0.192755,
-      "union_ipv4_addresses": 346294528
+      "crosscheck_not_in_primary_ipv4_addresses": 60485120,
+      "crosscheck_not_in_primary_percent": 17.494212,
+      "intersection_ipv4_addresses": 285258496,
+      "jaccard_percent": 82.374471,
+      "primary_not_in_crosscheck_ipv4_addresses": 551168,
+      "primary_not_in_crosscheck_percent": 0.192844,
+      "union_ipv4_addresses": 346294784
     },
     "entries": {
       "count": 5632,
@@ -83,14 +83,14 @@
     }
   },
   "entries": {
-    "count": 4341,
-    "ipv4_address_coverage": 285809152
+    "count": 4343,
+    "ipv4_address_coverage": 285809664
   },
-  "generated_at_utc": "2026-11-29T09:47:24Z",
-  "generation_id": "5e07e1a6c8085120",
+  "generated_at_utc": "2026-11-30T10:58:40Z",
+  "generation_id": "23877929aadcf305",
   "schema_version": 2,
   "source": {
-    "canonical_sha256": "5e07e1a6c808512060babf05bdc477bb8cf053b18c21a887034e72ab3f142ad8",
+    "canonical_sha256": "23877929aadcf3050e0368820b9b655741c0d21d08fbfb2a27f0af16df9ad705",
     "url": "https://ispip.clang.cn/all_cn_cidr.txt"
   },
   "validation": {
