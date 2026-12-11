@@ -52,28 +52,28 @@
     }
   },
   "baseline": {
-    "count": 4316,
-    "count_change_percent": 0.046339,
+    "count": 4314,
+    "count_change_percent": 0.0,
     "coverage_change_percent": 0.0,
     "ipv4_address_coverage": 285800448
   },
   "crosscheck": {
     "comparison": {
       "crosscheck_not_in_primary_ipv4_addresses": 60451328,
-      "crosscheck_not_in_primary_percent": 17.486121,
-      "intersection_ipv4_addresses": 285259008,
-      "jaccard_percent": 82.38485,
-      "primary_not_in_crosscheck_ipv4_addresses": 541440,
-      "primary_not_in_crosscheck_percent": 0.189447,
+      "crosscheck_not_in_primary_percent": 17.486095,
+      "intersection_ipv4_addresses": 285259520,
+      "jaccard_percent": 82.384998,
+      "primary_not_in_crosscheck_ipv4_addresses": 540928,
+      "primary_not_in_crosscheck_percent": 0.189268,
       "union_ipv4_addresses": 346251776
     },
     "entries": {
-      "count": 5626,
-      "ipv4_address_coverage": 345710336
+      "count": 5627,
+      "ipv4_address_coverage": 345710848
     },
     "result": "passed",
     "source": {
-      "canonical_sha256": "15384f4362c66097b11beb178ea2fabbaa65e4a86433aea44abce5a00ecf84c5",
+      "canonical_sha256": "38b9c761eaf9f574f751bdbe18d2beb431484f928ec9c9e41ccb4e5c0f4f8ded",
       "url": "https://raw.githubusercontent.com/fernvenue/chn-cidr-list/master/ipv4.txt"
     },
     "thresholds": {
