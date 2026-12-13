@@ -52,10 +52,10 @@
     }
   },
   "baseline": {
-    "count": 4314,
-    "count_change_percent": 0.208623,
-    "coverage_change_percent": 0.000896,
-    "ipv4_address_coverage": 285800448
+    "count": 4305,
+    "count_change_percent": 0.0,
+    "coverage_change_percent": 0.0,
+    "ipv4_address_coverage": 285797888
   },
   "crosscheck": {
     "comparison": {
