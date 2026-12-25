@@ -44,7 +44,42 @@
     }
     :local old [/file find where name=$pLocal]
     :if ([:len $old] > 0) do={ /file remove $old }
-    /tool fetch url=($pBase . $pRel) dst-path=$pLocal check-certificate=$pCert idle-timeout=10s
+    :local urlBase ($pBase . $pRel)
+    :local dnsOverride false
+    :if ([:len [/ip dns forwarders find where name="github-real"]] > 0) do={
+        :local oldDns [/ip dns static find where name="raw.githubusercontent.com" and comment~"^CN_IP updater:"]
+        :if ([:len $oldDns] > 0) do={ /ip dns static remove $oldDns }
+        /ip dns static add name="raw.githubusercontent.com" type=FWD forward-to="github-real" match-subdomain=no comment="CN_IP updater: temporary real DNS for GitHub Raw"
+        /ip dns cache flush
+        :delay 200ms
+        :set dnsOverride true
+    }
+    :local fetchOk false
+    :local lastFetchErr ""
+    :for attempt from=1 to=4 do={
+        :if ($fetchOk != true) do={
+            :onerror fetchErr in={
+                :local tm [:tostr [/system clock get time]]
+                :local secs (([:tonum [:pick $tm 0 2]] * 3600) + ([:tonum [:pick $tm 3 5]] * 60) + [:tonum [:pick $tm 6 8]])
+                :local url ($urlBase . "?v=" . [:tostr $secs] . "." . [:tostr $attempt])
+                /tool fetch url=$url dst-path=$pLocal check-certificate=$pCert idle-timeout=10s duration=30s
+                :set fetchOk true
+            } do={
+                :set lastFetchErr [:tostr $fetchErr]
+                :delay 2s
+            }
+        }
+    }
+    :if ($dnsOverride = true) do={
+        :local restoreDns [/ip dns static find where name="raw.githubusercontent.com" and comment~"^CN_IP updater:"]
+        :if ([:len $restoreDns] > 0) do={ /ip dns static remove $restoreDns }
+        /ip dns cache flush
+    }
+    :if ($fetchOk != true) do={
+        :local rem [/file find where name=$pLocal]
+        :if ([:len $rem] > 0) do={ /file remove $rem }
+        :error ("CN_IP_V3 DOWNLOAD_FAILED " . $lastFetchErr)
+    }
     :local ids [/file find where name=$pLocal]
     :if ([:len $ids] != 1) do={ :error "CN_IP_V3 DOWNLOAD_MISSING" }
     :local fid [:pick $ids 0]
