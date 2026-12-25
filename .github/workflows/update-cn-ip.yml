@@ -9,7 +9,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: cn-ip-update-${{ github.ref }}
+  # Shared with publish-cn-ip-monthly.yml so daily and monthly runs never
+  # commit/push concurrently; new runs wait instead of cancelling an active run.
+  group: cn-ip-artifacts-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -95,6 +97,28 @@ jobs:
             --shard-prefix cn_ip_part_ \
             --shard-size 1000
 
+      - name: Build v3 mixed latest artifacts in staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .v3-latest-stage
+          mkdir -p .v3-latest-stage
+          trap 'rm -rf .v3-latest-stage' EXIT
+          python scripts/build_v3_artifacts.py build-latest \
+            --cidr-rsc all_cn_cidr_stage.rsc \
+            --manifest cn_ip_manifest.json \
+            --mixed-rsc .v3-latest-stage/all_cn_mixed.rsc \
+            --mixed-shards-directory .v3-latest-stage \
+            --mixed-shards-prefix cn_ip_mixed_part_ \
+            --mixed-manifest .v3-latest-stage/cn_ip_mixed_manifest.json
+          python scripts/verify_v3_artifacts.py --latest-root .v3-latest-stage
+          cp .v3-latest-stage/all_cn_mixed.rsc all_cn_mixed.rsc
+          cp .v3-latest-stage/cn_ip_mixed_manifest.json cn_ip_mixed_manifest.json
+          rm -f -- cn_ip_mixed_part_*.json
+          cp .v3-latest-stage/cn_ip_mixed_part_*.json .
+          trap - EXIT
+          rm -rf .v3-latest-stage
+
       - name: Validate repository diff
         run: git diff --check
 
@@ -102,13 +126,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "$(git status --porcelain -- all_cn_cidr_stage.rsc cn_ip_manifest.json 'cn_ip_part_*.json')" ]]; then
+          if [[ -z "$(git status --porcelain -- all_cn_cidr_stage.rsc cn_ip_manifest.json 'cn_ip_part_*.json' all_cn_mixed.rsc cn_ip_mixed_manifest.json 'cn_ip_mixed_part_*.json')" ]]; then
             echo "No source changes."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- all_cn_cidr_stage.rsc cn_ip_manifest.json 'cn_ip_part_*.json'
-          git commit -m "Auto-update CN_IP staging artifacts $(date -u +'%Y-%m-%d')"
+          git add -A -- all_cn_cidr_stage.rsc cn_ip_manifest.json 'cn_ip_part_*.json' all_cn_mixed.rsc cn_ip_mixed_manifest.json 'cn_ip_mixed_part_*.json'
+          git commit -m "Auto-update CN_IP staging/v3 artifacts $(date -u +'%Y-%m-%d')"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

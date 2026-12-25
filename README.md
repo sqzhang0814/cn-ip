@@ -48,3 +48,15 @@ python scripts/build_cn_ip.py `
   --shard-prefix cn_ip_part_ `
   --shard-size 1000
 ```
+
+## CN_IP v3 发布产物（月度不可变版本 + 直接差量）
+
+- 每日工作流除原有 CIDR/JSON 分片外，还生成 v3 兼容产物：`all_cn_mixed.rsc`、`cn_ip_mixed_part_*.json`、`cn_ip_mixed_manifest.json`（由上游完整 CIDR 输入经相同校验生成，generation 与 `cn_ip_manifest.json` 一致）。
+- 月度工作流 `Publish CN_IP monthly release`（每月 1 日 04:00 UTC，可 `workflow_dispatch` 手工触发）将当月最新已校验源发布到 `cn_ip_monthly/`：
+  - `releases/<release>.json`：不可变完整 mixed 快照；
+  - `deltas/<from>__to__<latest>.json`：保留窗口内每个 prior→latest 直接差量；
+  - `cn_ip_monthly_manifest.json` + `cn_ip_monthly_manifest.sha512`：索引与 `<sha512> <bytes>\n` 伴生校验。
+- 生产迁移基线 `migration-b8f5717b773a` 的公开输入保存在 `migration-baseline/b8f5717b773a/`。月度工作流会在首次发布后幂等植入该基线，并持续生成 baseline→最新版的直接差量。
+- `routeros/` 为本地审核候选 RouterOS 脚本，不随工作流自动部署，也不会被推送到任何路由器。
+- 月度历史保留当前版本与最近 6 个 prior（最多 7 个快照）；同月重复执行且 payload 相同时幂等不提交，payload 不同则拒绝。每日与月度工作流共享并发组，提交前执行 rebase，避免并发覆盖。
+- 本地校验：`python scripts/verify_v3_artifacts.py --latest-root .`（每日产物）与 `python scripts/verify_v3_artifacts.py --monthly-dir cn_ip_monthly`（月度索引/伴生/快照/差量）。

@@ -1,0 +1,99 @@
+name: Publish CN_IP monthly release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: "Monthly release id YYYY-MM (default: current UTC month)"
+        required: false
+        type: string
+      published_at_utc:
+        description: "Explicit UTC ISO-8601 time ending in Z (default: now UTC)"
+        required: false
+        type: string
+  schedule:
+    - cron: "0 4 1 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with update-cn-ip.yml: serialize daily and monthly commits/pushes.
+  group: cn-ip-artifacts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Determine immutable release metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          rid="${{ inputs.release_id }}"
+          utc="${{ inputs.published_at_utc }}"
+          if [[ -z "$rid" ]]; then rid="$(date -u +%Y-%m)"; fi
+          if [[ -z "$utc" ]]; then utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; fi
+          echo "release_id=$rid" >> "$GITHUB_OUTPUT"
+          echo "published_at_utc=$utc" >> "$GITHUB_OUTPUT"
+
+      - name: Publish immutable monthly release in staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="${RUNNER_TEMP}/cn_ip_monthly.stage"
+          rm -rf "$stage"
+          mkdir -p "$stage"
+          if [[ -d cn_ip_monthly ]]; then cp -a cn_ip_monthly/. "$stage/"; fi
+          trap 'rm -rf "$stage"' EXIT
+          python scripts/verify_v3_artifacts.py --latest-root .
+          python scripts/build_v3_artifacts.py publish-monthly \
+            --cidr-rsc all_cn_cidr_stage.rsc \
+            --manifest cn_ip_manifest.json \
+            --monthly-dir "$stage" \
+            --release-id "${{ steps.meta.outputs.release_id }}" \
+            --published-at-utc "${{ steps.meta.outputs.published_at_utc }}"
+          python scripts/ensure_migration_baseline.py \
+            --monthly-dir "$stage" \
+            --baseline-dir migration-baseline/b8f5717b773a \
+            --baseline-id migration-b8f5717b773a \
+            --published-at-utc 2026-12-24T07:00:00Z
+          python scripts/verify_v3_artifacts.py --monthly-dir "$stage"
+          rm -rf cn_ip_monthly
+          mv "$stage" cn_ip_monthly
+          trap - EXIT
+
+      - name: Validate repository diff
+        run: git diff --check
+
+      - name: Commit monthly release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain -- cn_ip_monthly)" ]]; then
+            echo "No monthly release changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- cn_ip_monthly
+          git commit -m "Publish CN_IP monthly release ${{ steps.meta.outputs.release_id }}"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
