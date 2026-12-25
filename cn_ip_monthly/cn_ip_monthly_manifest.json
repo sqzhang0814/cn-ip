@@ -1,0 +1,152 @@
+{
+  "counts": {
+    "ipv4_address_coverage": 285672192,
+    "minimal_cidr_count": 4295,
+    "minimal_interval_count": 2983,
+    "mixed_cidr_records": 2185,
+    "mixed_range_records": 798,
+    "mixed_single_records": 0,
+    "original_cidr_count": 4295,
+    "record_count": 2983
+  },
+  "deltas": [
+    {
+      "added_count": 9,
+      "added_ipv4_addresses": 7936,
+      "bytes": 1400,
+      "from_count": 2983,
+      "from_coverage": 285664768,
+      "from_generation": "b8f5717b773a39af",
+      "from_release": "migration-b8f5717b773a",
+      "overlap_ipv4_addresses": 285664256,
+      "path": "deltas/migration-b8f5717b773a__to__2026-12.json",
+      "removed_count": 9,
+      "removed_ipv4_addresses": 512,
+      "sha256": "7daf6b43cf9ecd8cda969e110059263e339573c0e4b0226fdd494321c1397781",
+      "sha512": "aba43e416fe03be1c4c586e6fa2faa48e74d3f688a0f170a731b9548c0da121677054dcd18bb273a6b50a924308f9db67131160d0e64d1bf3a750ce24acb1aa6",
+      "to_count": 2983,
+      "to_coverage": 285672192,
+      "to_generation": "4df8414c34c98aa3",
+      "to_records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
+      "to_release": "2026-12",
+      "to_set_digest_sha512": {
+        "algorithm": "sha512-4x48-sum-mod-2^48",
+        "count": 2983,
+        "limbs": [
+          "170404582997356",
+          "70425083703455",
+          "227213299853545",
+          "75335958482302"
+        ]
+      }
+    }
+  ],
+  "generation_id": "4df8414c34c98aa3",
+  "hashes": {
+    "cidr_records_sha512": "3c0456200be987821f3700203b352987357f0c64ffba826baf166cca671110e225467331f8425465b37ef9c33fd7c9085a5a11c517bf4d0cb4f6c4259b7b3f10",
+    "records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
+    "set_digest_sha512": {
+      "algorithm": "sha512-4x48-sum-mod-2^48",
+      "count": 2983,
+      "limbs": [
+        "170404582997356",
+        "70425083703455",
+        "227213299853545",
+        "75335958482302"
+      ]
+    }
+  },
+  "latest": {
+    "generated_at_utc": "2026-12-25T02:33:34Z",
+    "generation_id": "4df8414c34c98aa3",
+    "ipv4_address_coverage": 285672192,
+    "published_at_utc": "2026-12-25T02:35:00Z",
+    "record_count": 2983,
+    "records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
+    "release_id": "2026-12",
+    "set_digest_sha512": {
+      "algorithm": "sha512-4x48-sum-mod-2^48",
+      "count": 2983,
+      "limbs": [
+        "170404582997356",
+        "70425083703455",
+        "227213299853545",
+        "75335958482302"
+      ]
+    },
+    "snapshot_path": "releases/2026-12.json"
+  },
+  "migration_baseline": {
+    "generated_at_utc": "2026-12-23T08:15:46Z",
+    "generation_id": "b8f5717b773a39af",
+    "ipv4_address_coverage": 285664768,
+    "is_migration_baseline": true,
+    "kind": "migration_baseline",
+    "published_at_utc": "2026-12-24T07:00:00Z",
+    "record_count": 2983,
+    "records_sha512": "004da46887c61cb03188860543dffd07c95b4c277620a6b1fb084a54cbe8856e59a75fba42eb1ce8caee6c88ad926259978a85311740e4dca9eca38fcc726c47",
+    "release_id": "migration-b8f5717b773a",
+    "set_digest_sha512": {
+      "algorithm": "sha512-4x48-sum-mod-2^48",
+      "count": 2983,
+      "limbs": [
+        "154918127990463",
+        "140528783761845",
+        "172451042157601",
+        "271932994090901"
+      ]
+    },
+    "snapshot_path": "releases/migration-b8f5717b773a.json"
+  },
+  "published_at_utc": "2026-12-25T02:35:00Z",
+  "release_id": "2026-12",
+  "releases": [
+    {
+      "generated_at_utc": "2026-12-23T08:15:46Z",
+      "generation_id": "b8f5717b773a39af",
+      "ipv4_address_coverage": 285664768,
+      "is_migration_baseline": true,
+      "kind": "migration_baseline",
+      "published_at_utc": "2026-12-24T07:00:00Z",
+      "record_count": 2983,
+      "records_sha512": "004da46887c61cb03188860543dffd07c95b4c277620a6b1fb084a54cbe8856e59a75fba42eb1ce8caee6c88ad926259978a85311740e4dca9eca38fcc726c47",
+      "release_id": "migration-b8f5717b773a",
+      "set_digest_sha512": {
+        "algorithm": "sha512-4x48-sum-mod-2^48",
+        "count": 2983,
+        "limbs": [
+          "154918127990463",
+          "140528783761845",
+          "172451042157601",
+          "271932994090901"
+        ]
+      },
+      "snapshot_path": "releases/migration-b8f5717b773a.json"
+    },
+    {
+      "generated_at_utc": "2026-12-25T02:33:34Z",
+      "generation_id": "4df8414c34c98aa3",
+      "ipv4_address_coverage": 285672192,
+      "published_at_utc": "2026-12-25T02:35:00Z",
+      "record_count": 2983,
+      "records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
+      "release_id": "2026-12",
+      "set_digest_sha512": {
+        "algorithm": "sha512-4x48-sum-mod-2^48",
+        "count": 2983,
+        "limbs": [
+          "170404582997356",
+          "70425083703455",
+          "227213299853545",
+          "75335958482302"
+        ]
+      },
+      "snapshot_path": "releases/2026-12.json"
+    }
+  ],
+  "representation": "mixed",
+  "retention": {
+    "max_previous_releases": 6
+  },
+  "schema_version": 1
+}
