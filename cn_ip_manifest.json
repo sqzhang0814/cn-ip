@@ -3,69 +3,69 @@
     "routeros_json_shards": {
       "files": [
         {
-          "bytes": 17024,
+          "bytes": 17025,
           "entries": 1000,
           "part": 1,
           "path": "cn_ip_part_01.json",
-          "sha512": "7106efceaa75dd843241d22db6ec0b7a252e62d6f9922f287e6101a766404a42c1ae0ef3f4436f1e435f81e403cf2c4c4c7dfaeb1a84675f406e922e27ac7a29"
+          "sha512": "d6fce2209638bf3b53fd136d8f13222ec032bfee8a31df7efde2438369864201672faca4fa4a5d4d9e8aa8815e48568d53e9175086803e741f2fa327bbdcdd72"
         },
         {
-          "bytes": 17888,
+          "bytes": 17886,
           "entries": 1000,
           "part": 2,
           "path": "cn_ip_part_02.json",
-          "sha512": "77700d0d6ac1597bd12b1180a0c089ab3b704bc7e44be72a1bf5814435ade866761d855e6c22f9b5e61610f7810223f790cf6064121dd25f86c8738411358c48"
+          "sha512": "37f4d6ee29d10df707c8f4a90021ec5a648b60990b273d13cce1b48d52a59b9814c65a98f37c636cac06285f6862b523f288fb41afbe1a505fe082da712fa557"
         },
         {
-          "bytes": 17711,
+          "bytes": 17717,
           "entries": 1000,
           "part": 3,
           "path": "cn_ip_part_03.json",
-          "sha512": "741fd6a3f20cbb3a8c0a18cdec06342240f6d8475fd80be088373d12aa0455853c241130c19a808091dc9ad7ef6fd4576cfbb9bb6e9c768b22090886a5dd96ae"
+          "sha512": "b45c8f42dd6782b4b2e99cbcbd3684a16725afe607ef22ff15ea5f195af741a0521e8fae8298e2af8533a42d4ace1e4c145d2577a552a5e068d384bfd31c0dd2"
         },
         {
-          "bytes": 17906,
+          "bytes": 17907,
           "entries": 1000,
           "part": 4,
           "path": "cn_ip_part_04.json",
-          "sha512": "9c62f62094fb0d66f7f0d795c3f446851117cfa7ed870992ee68cbbc821d3f7e2aa687197fb0562a7f04441fe7dff4f97ffc3595ebb6f315a484f907acf453a8"
+          "sha512": "0ac1e1093e70c93983e1493aff3db2ba53e8c5ce95a37244a5e2dfeb929356f46f1231e4405493a9cc3bb852bdd97e1d4b4d885bdd55dec4adacc75313c8d77b"
         },
         {
-          "bytes": 5371,
-          "entries": 295,
+          "bytes": 5492,
+          "entries": 302,
           "part": 5,
           "path": "cn_ip_part_05.json",
-          "sha512": "0b008045ecac2737dcea7a1b398a11a480e77ae3eda0e1457c54ce03f8fe683bf124b2d4ac36300bd46f3fbf57d9d8f685d5517e29a45448d6158c4d3079a7e2"
+          "sha512": "5086cd3d73f52b30df614f6548172ffa4d066f5e6bef0abb83b40580de5f7187bd3a2065ca0394d8467bf14cfbf9d880f8fe1c801dec932c5374b00fce23b914"
         }
       ],
       "format": "json",
       "maximum_bytes_per_shard": 60000,
       "maximum_entries_per_shard": 1000,
       "parts": 5,
-      "total_entries": 4295
+      "total_entries": 4302
     },
     "routeros_rsc": {
-      "bytes": 445055,
+      "bytes": 445784,
       "path": "all_cn_cidr_stage.rsc",
-      "sha256": "30642784bbb7cd29908fea1ab13b835a97ed9225c16ea7c9b8608c6480be6300",
+      "sha256": "28c3ca1d5e288e9847d281ea2bfed1dd0f40a1b879c33ccf0ef1a996f74ac233",
       "target_list": "CN_IP_STAGE"
     }
   },
   "baseline": {
     "count": 4295,
-    "count_change_percent": 0.0,
-    "coverage_change_percent": 0.0,
+    "count_change_percent": 0.16298,
+    "coverage_change_percent": 0.045792,
     "ipv4_address_coverage": 285672192
   },
   "crosscheck": {
     "comparison": {
-      "crosscheck_not_in_primary_ipv4_addresses": 60581120,
-      "crosscheck_not_in_primary_percent": 17.523717,
-      "intersection_ipv4_addresses": 285128192,
-      "jaccard_percent": 82.346705,
-      "primary_not_in_crosscheck_ipv4_addresses": 544000,
-      "primary_not_in_crosscheck_percent": 0.190428,
-      "union_ipv4_addresses": 346253312
+      "crosscheck_not_in_primary_ipv4_addresses": 60452352,
+      "crosscheck_not_in_primary_percent": 17.486469,
+      "intersection_ipv4_addresses": 285256960,
+      "jaccard_percent": 82.383406,
+      "primary_not_in_crosscheck_ipv4_addresses": 546048,
+      "primary_not_in_crosscheck_percent": 0.191057,
+      "union_ipv4_addresses": 346255360
     },
     "entries": {
       "count": 5626,
@@ -83,14 +83,14 @@
     }
   },
   "entries": {
-    "count": 4295,
-    "ipv4_address_coverage": 285672192
+    "count": 4302,
+    "ipv4_address_coverage": 285803008
   },
-  "generated_at_utc": "2026-12-25T02:33:34Z",
-  "generation_id": "4df8414c34c98aa3",
+  "generated_at_utc": "2026-12-27T08:07:34Z",
+  "generation_id": "dabbdfee2c80dab6",
   "schema_version": 2,
   "source": {
-    "canonical_sha256": "4df8414c34c98aa3f8b850fda2acc2116275639a3abda9f65fb718afcad28d2f",
+    "canonical_sha256": "dabbdfee2c80dab65d4d38349280123b6c7276f9976df653acf4d7fa96fb054b",
     "url": "https://ispip.clang.cn/all_cn_cidr.txt"
   },
   "validation": {
