@@ -3,31 +3,31 @@
     "mixed_json_shards": {
       "files": [
         {
-          "bytes": 19915,
+          "bytes": 19907,
           "entries": 1000,
           "first": "1.1.8.0/24",
-          "last": "103.159.124.0/23",
+          "last": "103.161.254.0/23",
           "part": 1,
           "path": "cn_ip_mixed_part_01.json",
-          "sha512": "329a8ff483e3050ca37b5b77fd35a37dd8b7a331fa25a3f3d47d15ed61bc54a7fa63a8de0ae15a3f952c84cebdc484b4a23a7471117740775b9f899e75a2b0a2"
+          "sha512": "91e7b63271800ce8eb3d37d92bd24ecdc22479707712609317f1b179eb1cdc2fb30c1faa3db7755152c5b5f275e87a91b8b1ee7378c7075c89cd5c90161a98af"
         },
         {
-          "bytes": 21641,
+          "bytes": 21639,
           "entries": 1000,
-          "first": "103.161.220.0/23",
-          "last": "144.123.0.0/16",
+          "first": "103.162.10.0/23",
+          "last": "144.255.0.0/16",
           "part": 2,
           "path": "cn_ip_mixed_part_02.json",
-          "sha512": "d3912b794ed080365cb92a2fbf59bdce9a51de866e061e7da67066a63f3803092978669b9babefa73dab0b78575d25efb1ef0752edda8c980e1f206d87744133"
+          "sha512": "5a25d9a29df03c5b3dc7989cf9e5161a5e5c8e83605b862f6cfa9087cc628da4bf2e1c9b4964a56be95b4096723741586c429642363650e08976b3cd78cb69ea"
         },
         {
-          "bytes": 21460,
-          "entries": 993,
-          "first": "144.225.186.0/24",
+          "bytes": 21407,
+          "entries": 990,
+          "first": "145.14.71.0-145.14.75.255",
           "last": "223.255.252.0/23",
           "part": 3,
           "path": "cn_ip_mixed_part_03.json",
-          "sha512": "1e9c9c8823e97737975ddeb04cd275f8b2729a9c5daee624f3d2b7d6c3749a82873d94b941f6182a192c06514046cb5b3cb6fd0e074b21373c690ec2d887ec82"
+          "sha512": "55af325bf5017e8cf65b480b2797b7ad676396c1785cd5b3161b45b6d7f5df9982674246dcb6f7ca66329d888ba82ff3b5e50fcbe16d5e7fba3a0ee5ceac295d"
         }
       ],
       "format": "json",
@@ -35,57 +35,57 @@
       "maximum_entries_per_shard": 1000,
       "parts": 3,
       "schema_version": 1,
-      "total_entries": 2993
+      "total_entries": 2990
     },
     "mixed_rsc": {
-      "bytes": 328835,
+      "bytes": 328505,
       "manual_only": true,
       "path": "all_cn_mixed.rsc",
-      "sha256": "051fc986209254b68e4a7067055916a6e057abc3b8af0728cc5fd1a74c44f416",
+      "sha256": "07585772ca0a1905d31aa1762e2655fba52982fbc3910be8eb485eb0a9d5d1c5",
       "target_list": "CN_IP_V3_STAGE"
     }
   },
   "counts": {
-    "ipv4_address_coverage": 285802752,
-    "minimal_cidr_count": 4302,
-    "minimal_interval_count": 2993,
-    "mixed_cidr_records": 2195,
-    "mixed_range_records": 798,
+    "ipv4_address_coverage": 285802240,
+    "minimal_cidr_count": 4299,
+    "minimal_interval_count": 2990,
+    "mixed_cidr_records": 2193,
+    "mixed_range_records": 797,
     "mixed_single_records": 0,
-    "original_cidr_count": 4302,
-    "record_count": 2993
+    "original_cidr_count": 4299,
+    "record_count": 2990
   },
-  "generated_at_utc": "2026-12-29T09:02:25Z",
-  "generation_id": "8cb5af5b5e9377b4",
+  "generated_at_utc": "2026-12-30T08:57:13Z",
+  "generation_id": "48a82eb18606f59a",
   "hashes": {
-    "cidr_records_sha512": "65f0f2ae98b13f0f72824f07c78bda0b33aef52d0565ec096c5e96397b09dfa3303ddf56c268403f2a9f5927146f7f1557ece3b3f2eb1a999d53bd0ca80d26b5",
+    "cidr_records_sha512": "b08f73c7074b3ba8491d6dc84b6e2d873bb66c2533e820027e8fce2acfcfeff180c4253b388147b8b56432e96be67e08b0ba03f622444854f788bf6783897da6",
     "cidr_set_digest_sha512": {
       "algorithm": "sha512-4x48-sum-mod-2^48",
-      "count": 4302,
+      "count": 4299,
       "limbs": [
-        "162987063975697",
-        "58798060279592",
-        "139073349607481",
-        "220380154195823"
+        "14159121140866",
+        "98759239461723",
+        "35073492340401",
+        "44511868097239"
       ]
     },
-    "mixed_records_sha512": "c964c58f0ddba99371a172a9532a94577b9ccd2b5545965ff9580bcc0eacf48e0d4e3c69f6abfcd9e81b927d95a9485b3d364208a8078b36406052630ffe476b",
-    "mixed_rsc_sha256": "051fc986209254b68e4a7067055916a6e057abc3b8af0728cc5fd1a74c44f416",
+    "mixed_records_sha512": "a152cb4e20e0fe1df67d1a3b1312f062304c0a2d51060699b8183311424e21c5494da19111e6039cf46dc27df632e424f74d7933098edd2874a7f0c47ce77362",
+    "mixed_rsc_sha256": "07585772ca0a1905d31aa1762e2655fba52982fbc3910be8eb485eb0a9d5d1c5",
     "mixed_set_digest_sha512": {
       "algorithm": "sha512-4x48-sum-mod-2^48",
-      "count": 2993,
+      "count": 2990,
       "limbs": [
-        "267029395837826",
-        "71244657007662",
-        "57728031710099",
-        "12987500454585"
+        "126892861128453",
+        "210595135917919",
+        "279120919127703",
+        "79073354354741"
       ]
     }
   },
   "representation": "mixed",
   "schema_version": 1,
   "source": {
-    "canonical_sha256": "8cb5af5b5e9377b4c214c44ace281ae033d90e548e8092acf30ed35ec415ccf1",
+    "canonical_sha256": "48a82eb18606f59aaf34e59adccd021d0777ea2cfee41bee1ae9c5d61449e043",
     "url": "https://ispip.clang.cn/all_cn_cidr.txt"
   },
   "validation": {
