@@ -1,112 +1,118 @@
 {
   "counts": {
-    "ipv4_address_coverage": 285672192,
-    "minimal_cidr_count": 4295,
-    "minimal_interval_count": 2983,
-    "mixed_cidr_records": 2185,
-    "mixed_range_records": 798,
+    "ipv4_address_coverage": 285801984,
+    "minimal_cidr_count": 4294,
+    "minimal_interval_count": 2988,
+    "mixed_cidr_records": 2193,
+    "mixed_range_records": 795,
     "mixed_single_records": 0,
-    "original_cidr_count": 4295,
-    "record_count": 2983
+    "original_cidr_count": 4294,
+    "record_count": 2988
   },
   "deltas": [
     {
-      "added_count": 9,
-      "added_ipv4_addresses": 7936,
-      "bytes": 1400,
+      "added_count": 33,
+      "added_ipv4_addresses": 143872,
+      "bytes": 2303,
       "from_count": 2983,
       "from_coverage": 285664768,
       "from_generation": "b8f5717b773a39af",
       "from_release": "migration-b8f5717b773a",
-      "overlap_ipv4_addresses": 285664256,
-      "path": "deltas/migration-b8f5717b773a__to__2026-12.json",
-      "removed_count": 9,
-      "removed_ipv4_addresses": 512,
-      "sha256": "7daf6b43cf9ecd8cda969e110059263e339573c0e4b0226fdd494321c1397781",
-      "sha512": "aba43e416fe03be1c4c586e6fa2faa48e74d3f688a0f170a731b9548c0da121677054dcd18bb273a6b50a924308f9db67131160d0e64d1bf3a750ce24acb1aa6",
-      "to_count": 2983,
-      "to_coverage": 285672192,
-      "to_generation": "4df8414c34c98aa3",
-      "to_records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
-      "to_release": "2026-12",
+      "overlap_ipv4_addresses": 285658112,
+      "path": "deltas/migration-b8f5717b773a__to__2027-01.json",
+      "removed_count": 28,
+      "removed_ipv4_addresses": 6656,
+      "sha256": "b5c564a7c843bf04dcc70b1c39edea4895050221d47aa88432380c3768a1acfa",
+      "sha512": "743207750d37a500fa2db5d068859114092f828d9a842c1ea1f60e18a981c1cd4effbc7526d09130d6665cbbeed889f3819d11663423d45164881bca991ac159",
+      "to_count": 2988,
+      "to_coverage": 285801984,
+      "to_generation": "c2c38273aa526e34",
+      "to_records_sha512": "3b9d8d62dba37b900e41bbcc8e7b8313145feb85374828549ff802647c0a73ec2c153b062d5dbe666279c95dcbdd6a3f4707fc780c124d32b7f8a323e75985cc",
+      "to_release": "2027-01",
       "to_set_digest_sha512": {
         "algorithm": "sha512-4x48-sum-mod-2^48",
-        "count": 2983,
+        "count": 2988,
         "limbs": [
-          "170404582997356",
-          "70425083703455",
-          "227213299853545",
-          "75335958482302"
+          "189736211013719",
+          "168609051931941",
+          "126622096007464",
+          "229247010467337"
+        ]
+      }
+    },
+    {
+      "added_count": 24,
+      "added_ipv4_addresses": 135936,
+      "bytes": 1896,
+      "from_count": 2983,
+      "from_coverage": 285672192,
+      "from_generation": "4df8414c34c98aa3",
+      "from_release": "2026-12",
+      "overlap_ipv4_addresses": 285666048,
+      "path": "deltas/2026-12__to__2027-01.json",
+      "removed_count": 19,
+      "removed_ipv4_addresses": 6144,
+      "sha256": "0158a8882dcb0914f658a0087b6325525cec3ed8c91798ba135b7333a6e6caa5",
+      "sha512": "936ae2f09a75887fc11c9a2d422019e394d4fe81289ea5af80d46212854c0ee351fb24c6299982aeae0975ecb34e5daf25782e56460d7e3eca8e86e56d918d43",
+      "to_count": 2988,
+      "to_coverage": 285801984,
+      "to_generation": "c2c38273aa526e34",
+      "to_records_sha512": "3b9d8d62dba37b900e41bbcc8e7b8313145feb85374828549ff802647c0a73ec2c153b062d5dbe666279c95dcbdd6a3f4707fc780c124d32b7f8a323e75985cc",
+      "to_release": "2027-01",
+      "to_set_digest_sha512": {
+        "algorithm": "sha512-4x48-sum-mod-2^48",
+        "count": 2988,
+        "limbs": [
+          "189736211013719",
+          "168609051931941",
+          "126622096007464",
+          "229247010467337"
         ]
       }
     }
   ],
-  "generation_id": "4df8414c34c98aa3",
+  "generation_id": "c2c38273aa526e34",
   "hashes": {
-    "cidr_records_sha512": "3c0456200be987821f3700203b352987357f0c64ffba826baf166cca671110e225467331f8425465b37ef9c33fd7c9085a5a11c517bf4d0cb4f6c4259b7b3f10",
-    "records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
+    "cidr_records_sha512": "ee18a2678faba4c6de46b126040d81dec0d0424f3e4dc789eefe53682cbad660239e0a4ea1b91c08d38b87743b2ed628e3ced0da557a7fb0b7323955dd74f574",
+    "records_sha512": "3b9d8d62dba37b900e41bbcc8e7b8313145feb85374828549ff802647c0a73ec2c153b062d5dbe666279c95dcbdd6a3f4707fc780c124d32b7f8a323e75985cc",
     "set_digest_sha512": {
       "algorithm": "sha512-4x48-sum-mod-2^48",
-      "count": 2983,
+      "count": 2988,
       "limbs": [
-        "170404582997356",
-        "70425083703455",
-        "227213299853545",
-        "75335958482302"
+        "189736211013719",
+        "168609051931941",
+        "126622096007464",
+        "229247010467337"
       ]
     }
   },
   "latest": {
-    "generated_at_utc": "2026-12-25T02:33:34Z",
-    "generation_id": "4df8414c34c98aa3",
-    "ipv4_address_coverage": 285672192,
-    "published_at_utc": "2026-12-25T02:35:00Z",
-    "record_count": 2983,
-    "records_sha512": "48431bacd73c2dbf28cf538bda28d7b07d7a78f190968c68ea5cce3902f1c69df586bcc0e1a5f3721b56f5e4ab194693e684beb77c96dcfe79c3a51287f4cbd8",
-    "release_id": "2026-12",
+    "generated_at_utc": "2027-01-01T09:15:31Z",
+    "generation_id": "c2c38273aa526e34",
+    "ipv4_address_coverage": 285801984,
+    "published_at_utc": "2027-01-01T12:16:17Z",
+    "record_count": 2988,
+    "records_sha512": "3b9d8d62dba37b900e41bbcc8e7b8313145feb85374828549ff802647c0a73ec2c153b062d5dbe666279c95dcbdd6a3f4707fc780c124d32b7f8a323e75985cc",
+    "release_id": "2027-01",
     "set_digest_sha512": {
       "algorithm": "sha512-4x48-sum-mod-2^48",
-      "count": 2983,
+      "count": 2988,
       "limbs": [
-        "170404582997356",
-        "70425083703455",
-        "227213299853545",
-        "75335958482302"
+        "189736211013719",
+        "168609051931941",
+        "126622096007464",
+        "229247010467337"
       ]
     },
-    "snapshot_path": "releases/2026-12.json"
+    "snapshot_path": "releases/2027-01.json"
   },
-  "migration_baseline": {
-    "generated_at_utc": "2026-12-23T08:15:46Z",
-    "generation_id": "b8f5717b773a39af",
-    "ipv4_address_coverage": 285664768,
-    "is_migration_baseline": true,
-    "kind": "migration_baseline",
-    "published_at_utc": "2026-12-24T07:00:00Z",
-    "record_count": 2983,
-    "records_sha512": "004da46887c61cb03188860543dffd07c95b4c277620a6b1fb084a54cbe8856e59a75fba42eb1ce8caee6c88ad926259978a85311740e4dca9eca38fcc726c47",
-    "release_id": "migration-b8f5717b773a",
-    "set_digest_sha512": {
-      "algorithm": "sha512-4x48-sum-mod-2^48",
-      "count": 2983,
-      "limbs": [
-        "154918127990463",
-        "140528783761845",
-        "172451042157601",
-        "271932994090901"
-      ]
-    },
-    "snapshot_path": "releases/migration-b8f5717b773a.json"
-  },
-  "published_at_utc": "2026-12-25T02:35:00Z",
-  "release_id": "2026-12",
+  "published_at_utc": "2027-01-01T12:16:17Z",
+  "release_id": "2027-01",
   "releases": [
     {
       "generated_at_utc": "2026-12-23T08:15:46Z",
       "generation_id": "b8f5717b773a39af",
       "ipv4_address_coverage": 285664768,
-      "is_migration_baseline": true,
-      "kind": "migration_baseline",
       "published_at_utc": "2026-12-24T07:00:00Z",
       "record_count": 2983,
       "records_sha512": "004da46887c61cb03188860543dffd07c95b4c277620a6b1fb084a54cbe8856e59a75fba42eb1ce8caee6c88ad926259978a85311740e4dca9eca38fcc726c47",
@@ -142,6 +148,26 @@
         ]
       },
       "snapshot_path": "releases/2026-12.json"
+    },
+    {
+      "generated_at_utc": "2027-01-01T09:15:31Z",
+      "generation_id": "c2c38273aa526e34",
+      "ipv4_address_coverage": 285801984,
+      "published_at_utc": "2027-01-01T12:16:17Z",
+      "record_count": 2988,
+      "records_sha512": "3b9d8d62dba37b900e41bbcc8e7b8313145feb85374828549ff802647c0a73ec2c153b062d5dbe666279c95dcbdd6a3f4707fc780c124d32b7f8a323e75985cc",
+      "release_id": "2027-01",
+      "set_digest_sha512": {
+        "algorithm": "sha512-4x48-sum-mod-2^48",
+        "count": 2988,
+        "limbs": [
+          "189736211013719",
+          "168609051931941",
+          "126622096007464",
+          "229247010467337"
+        ]
+      },
+      "snapshot_path": "releases/2027-01.json"
     }
   ],
   "representation": "mixed",
