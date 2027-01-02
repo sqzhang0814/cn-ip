@@ -54,26 +54,26 @@
   "baseline": {
     "count": 4294,
     "count_change_percent": 0.0,
-    "coverage_change_percent": 0.000627,
-    "ipv4_address_coverage": 285803776
+    "coverage_change_percent": 0.0,
+    "ipv4_address_coverage": 285801984
   },
   "crosscheck": {
     "comparison": {
       "crosscheck_not_in_primary_ipv4_addresses": 60453632,
-      "crosscheck_not_in_primary_percent": 17.486839,
-      "intersection_ipv4_addresses": 285255680,
-      "jaccard_percent": 82.382976,
-      "primary_not_in_crosscheck_ipv4_addresses": 546304,
-      "primary_not_in_crosscheck_percent": 0.191148,
+      "crosscheck_not_in_primary_percent": 17.486736,
+      "intersection_ipv4_addresses": 285257728,
+      "jaccard_percent": 82.383567,
+      "primary_not_in_crosscheck_ipv4_addresses": 544256,
+      "primary_not_in_crosscheck_percent": 0.190431,
       "union_ipv4_addresses": 346255616
     },
     "entries": {
-      "count": 5626,
-      "ipv4_address_coverage": 345709312
+      "count": 5630,
+      "ipv4_address_coverage": 345711360
     },
     "result": "passed",
     "source": {
-      "canonical_sha256": "1bc1b166cfbc0d8e253b4892a87a191943fc581dfccd3cf8bf1d5dfc88743814",
+      "canonical_sha256": "6d4afc49347480252d0e55815d222d1e1a228267fb81c4bec97bf8602b5f1fa9",
       "url": "https://raw.githubusercontent.com/fernvenue/chn-cidr-list/master/ipv4.txt"
     },
     "thresholds": {
